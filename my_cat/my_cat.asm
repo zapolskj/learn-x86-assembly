@@ -44,25 +44,26 @@ _start:
 
 .read_loop:
 	mov eax, SYS_READ
-	mov rdi, r15
-	mov esi, buf
-	mov edx, BUF_SIZE
+	mov rdi, r15			; fd
+	mov esi, buf			; buf
+	mov edx, BUF_SIZE		; bufsize 64kb
 	syscall
 	
-	test rax, rax
-	js .read_err_msg
-	jz .eof
-	
-	mov rdx, rax
+	test rax, rax			; test on errs
+	js .read_err_msg		; if rax < 0, err
+	jz .eof					; if rax = 0, end of file
+							
+	mov rdx, rax			; readed bytes
 	mov eax, SYS_WRITE
-	mov edi, STDOUT
-	mov esi, buf
+	mov edi, STDOUT			; 1
+	mov esi, buf			; write buf
 	syscall
 	
-	jmp .read_loop
+	jmp .read_loop			; loop
 	
 .eof:
-	mov eax, SYS_CLOSE
+	; close fd
+	mov eax, SYS_CLOSE		
 	mov rdi, r15
 	syscall
 	
@@ -82,7 +83,7 @@ _start:
 	mov edx, read_err_msg_len
 .write_err:
 	mov eax, SYS_WRITE
-	mov edi, STDERR
+	mov edi, STDERR			; write err to stderr
 	syscall
 .err:
 	mov edi, 1				; errcode 1
