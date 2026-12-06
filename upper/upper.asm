@@ -50,16 +50,16 @@ _start:
 	mov rsi, rsp			; buf, stack
 	syscall
 
-	test rax, rax
+	test rax, rax			; test on errs
 	js .err	
 
 	jmp .read_loop
 
 .no_err:
-	xor edi, edi
+	xor edi, edi			; errcode 0
 	jmp .exit
 .err:
-	mov edi, 1
+	mov edi, 1				; errcode 1
 .exit:
 	mov eax, SYS_EXIT
 	syscall
