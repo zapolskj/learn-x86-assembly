@@ -13,4 +13,4 @@ memset:
 	cld						; DF = 0
 	rep stosb				; memset
 	mov rax, r8				; return s
-	retы
+	ret
