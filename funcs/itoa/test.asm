@@ -7,7 +7,7 @@ section .bss
 section .text
 _start:
     ; \n to end
-    mov rdi, buf + 20           ; 21 buffers byte
+    mov rdi, buf + 21           ; 21 buffers byte
     mov byte [rdi], 10          ; write \n
 
     ; test num
