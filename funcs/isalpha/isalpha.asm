@@ -1,9 +1,9 @@
-global isalpha
+global isalnum
 
 section .rodata
-symbol_table:
+lnum_table:
         times 48 db 0               ; 0..47
-        times 10 db 0               ; 48..57
+        times 10 db 1               ; 48..57
         times 7  db 0               ; 58..64
         times 26  db 1              ; 65..90
         times 6 db 0                ; 91..96
@@ -12,12 +12,12 @@ symbol_table:
 
 section .text
 
-; int isalpha(int c);
-; checks whether the passed character is a ch
+; int isalnum(int c);
+; checks whether the passed character is a lnum
 ; input: rdi -> ch (unsinged char)
-; output: rax -> > 0 if char, 0 if a not char
+; output: rax -> > 0 if lnum, 0 if a not lnum
 
-isalpha:				
+isalnum:				
 	movzx eax, dil					; safely get char
-	movzx eax, byte [symbol_table + rax]	; ret true / false
+	movzx eax, byte [lnum_table + rax]	; ret true / false
 	ret
