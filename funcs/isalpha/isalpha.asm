@@ -1,7 +1,7 @@
 global isalpha
 
 section .rodata
-hex_table:
+symbol_table:
         times 48 db 0               ; 0..47
         times 10 db 0               ; 48..57
         times 7  db 0               ; 58..64
@@ -19,5 +19,5 @@ section .text
 
 isalpha:				
 	movzx eax, dil					; safely get char
-	movzx eax, byte [hex_table + rax]	; ret true / false
+	movzx eax, byte [symbol_table + rax]	; ret true / false
 	ret
